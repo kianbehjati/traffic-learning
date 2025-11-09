@@ -1,0 +1,59 @@
+{% extends "_Base/base.html" %}
+{% block title %}ازمون شماره {{exam.exam_number}}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>آزمون شماره {{ exam.exam_number }}</h1>
+    
+    
+    <form method="post" action="{% url 'exam_detail' exam.slug %}">
+        {% csrf_token %}
+        {% for question in exam.questions.all %}
+        
+             <div class="question-block">
+                <input type="hidden" name="exam" value="{{ exam.id }}">
+                <p><strong>Q{{ forloop.counter }}: {{ question.text }}</strong></p>
+
+
+                    <label>
+                        <input 
+                            type="radio" 
+                            name="{{ question.id }}" 
+                            value="1">
+                        {{ question.option_1 }}
+                    </label><br>
+                    <label>
+                        <input 
+                            type="radio" 
+                            name="{{ question.id }}" 
+                            value="2">
+                        {{ question.option_2 }}
+                    </label><br>
+                    <label>
+                        <input 
+                            type="radio" 
+                            name="{{ question.id }}" 
+                            value="3">
+                        {{ question.option_3 }}
+                    </label><br>
+                    <label>
+                        <input 
+                            type="radio" 
+                            name="{{ question.id }}" 
+                            value="4">
+                        {{ question.option_4 }}
+                    </label><br>
+                {% if question.image %}
+                    <img src="{{question.image.url}}" alt="">
+                {% endif %}
+            </div>
+            <hr>
+        {% endfor %}
+        <button type="submit" class="btn btn-success">ارسال پاسخ ها</button>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+    
+</script>
+{% endblock scripts%}

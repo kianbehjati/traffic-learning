@@ -1,0 +1,46 @@
+{% extends "_Base/base.html" %}
+{% block title %}پاسخ ها{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>اشتباهات شما</h1>
+    
+    {% if wrong_answers %}
+        <h2>پاسخ های اشتباه</h2>
+        <ul>
+            {% for answer in wrong_answers %}
+                <li>
+                    <strong>سوال:</strong> {{ answer.question.text }}<br>
+                    <strong>پاسخ شما:</strong> {{ answer.user_answer }}<br>
+                    <strong>پاسخ صحیح:</strong> {{ answer.correct_answer }}
+                    {% if answer.question.image %}
+                        <br><img src="{{ answer.question.image.url }}" alt="Question Image">
+                    {% endif %}
+                    {% if answer.question.related_article %}
+                        <br><a href="{% url 'article_detail' answer.question.related_article.id %}">مقاله مرتبط</a>
+                    {% endif %}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+        
+        {% if is_failed %}
+            {% if previous_resaults %}
+               
+                {% if previous_resaults > wrong_answers|length %}
+                    شما مردود شدید ولی تعداد اشتباهات شما کمتر از دفعات قبل است. لطفا دوباره امتحان کنید. :)
+                {% else %}
+                    شما مردود شدید لطفا دوباره امتحان کنید. :)
+                {% endif %}
+            {% else %}
+                شما مردود شدید لطفا دوباره امتحان کنید. :)
+            {% endif %}
+        {% else %}
+            <p>شما آزمون را با موفقیت گذرانده اید!</p>
+        {% endif %}
+    {% else %}
+        <p>شما آزمون را با موفقیت گذرانده اید!</p>
+    {% endif %}
+    <a href="{% url 'exam_list' %}" class="btn btn-primary">بازگشت به لیست آزمون ها</a>
+</div>
+{% endblock content %}

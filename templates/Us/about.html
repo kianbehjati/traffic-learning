@@ -1,0 +1,22 @@
+{% extends "_Base/base.html" %}
+{% load markdown_filter %}
+{% block title %} درباره ما {% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>{{obj.title}}</h1>
+                <p>{{obj.content | markdownify }}</p>
+                <p>برای اطلاعات بیشتر، لطفاً با ما تماس بگیرید یا از طریق فرم زیر پیام خود را ارسال کنید.</p>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-12">
+                <h2>تماس با ما</h2>
+                {{obj.phonenumber}}<br>
+                {{obj.email}}<br>
+            </div>
+    </div>
+{% endblock %}

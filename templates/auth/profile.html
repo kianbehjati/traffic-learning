@@ -1,0 +1,40 @@
+{% extends "_Base/base.html" %}
+{% block title %} پروفایل {% endblock %}
+{% block content %}
+<div class="container">
+    <h2>پروفایل کاربری</h2>
+    <div class="card mb-3">
+        <form action="{% url 'profile' %}" class="container" method="post">
+            {% csrf_token %}
+            
+            <div class="input col-5">
+                <label for="usernameId" class="form-lable">نام کاربری</label>
+                <input type="text" name="username" id="usernameId" class="form-control" value="{{ user.username }}">
+            </div>
+            <br>
+            <div class="input col-5">
+                <label for="emailId" class="form-lable">ایمیل</label>
+                <input type="text" name="email" id="emailId" class="form-control" value="{{ user.email }}">
+            </div>
+            <br>
+            <button class="btn btn-success" type="submit">ویرایش</button>
+            <br>
+            <br>
+            <p class="text-danger">{{error}}</p>
+        </form>
+    </div>
+    <br>
+    <h2>نتایج ازمون های شما</h2>
+    {% for result in resaults %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">آزمون: {{ result.exam.exam_number }}</h5>
+            <p class="card-text">تعداد اشتباهات: {{ result.wrong_count }}</p>
+            <p class="card-text">قبول شده: {{ result.passed|yesno:"بله,خیر" }}</p>
+        </div>
+        
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

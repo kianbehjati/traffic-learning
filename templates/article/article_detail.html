@@ -1,0 +1,24 @@
+{% extends "_Base/base.html" %}
+
+{% load markdown_filter %}
+{% load static %}
+
+{% block title %}
+    {{article.title}}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Title : {{ article.title }}</h1>
+        <img src="{{ article.image.url }}" alt="" width="160" height="90">
+        <p class="date">Date: {{ article.created_at }}</p>
+        <p class="views">Views: {{ article.views }}</p>
+        <div class="content">
+            {{ article.content|markdownify }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <!-- <script src="{% static 'js/blog_detail.js' %}"></script> -->
+{% endblock %}
